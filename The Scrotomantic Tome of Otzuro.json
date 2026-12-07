@@ -5,7 +5,7 @@
 				"json": "ScrotomanticTome",
 				"abbreviation": "STO",
 				"full": "The Scrotomantic Tome of Otzuro",
-				"version": "1.2",
+				"version": "1.3",
 				"url": "https://raw.githubusercontent.com/rodrigodmngz0-ops/ScrotomanticTome/refs/heads/main/The%20Scrotomantic%20Tome%20of%20Otzuro.json",
 				"authors": [
 					"Rodrigo Dominguez"
@@ -269,6 +269,58 @@
 			},
 			"subschools": [
 				"Scrotomancy"
+			]
+		}
+	],
+	"item": [
+		{
+			"name": "Piedra del Trueno",
+			"source": "ScrotomanticTome",
+			"rarity": "rare",
+			"wondrous": true,
+			"charges": 3,
+			"recharge": "dawn",
+			"rechargeAmount": "{@dice 1d3}",
+			"entries": [
+				"Una piedra que retumba en la mano. Tiene 3 cargas.",
+				{
+					"type": "entries",
+					"name": "Orbe de trueno",
+					"entries": [
+						"Como acción {@action Magic|XPHB}, gastas 1 carga y lanzas {@spell Chromatic Orb|XPHB} desde la piedra como si fuera de nivel 5 ({@damage 7d8}), solo de daño de trueno, con {@hit 10} al ataque."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Destrucción",
+					"entries": [
+						"Si la piedra es destruida, lanza {@spell Shatter|XPHB} a nivel 5 ({@damage 6d8}, {@dc 18}) centrado en ella."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Recuperar cargas",
+					"entries": [
+						"La piedra recupera {@dice 1d3} cargas gastadas cada día al amanecer."
+					]
+				}
+			],
+			"attachedSpells": [
+				"chromatic orb|xphb",
+				"shatter|xphb"
+			]
+		},
+		{
+			"name": "Corazón de Primavera",
+			"source": "ScrotomanticTome",
+			"rarity": "rare",
+			"wondrous": true,
+			"miscTags": [
+				"CNS"
+			],
+			"entries": [
+				"Un hongo verde y brillante cultivado por los myconids. Un hongo tiene 3 dosis.",
+				"Como {@variantrule Bonus Action|XPHB}, puedes comer una dosis o dársela a una criatura a 5 pies de ti. Esa criatura recupera todos sus {@variantrule Hit Points|XPHB}. Cuando se gasta la última dosis, el hongo se consume."
 			]
 		}
 	]
