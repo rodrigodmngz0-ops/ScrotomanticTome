@@ -5,7 +5,7 @@
 				"json": "ScrotomanticTome",
 				"abbreviation": "STO",
 				"full": "The Scrotomantic Tome of Otzuro",
-				"version": "1.3.1",
+				"version": "1.3.2",
 				"url": "https://raw.githubusercontent.com/rodrigodmngz0-ops/ScrotomanticTome/refs/heads/main/The%20Scrotomantic%20Tome%20of%20Otzuro.json",
 				"authors": [
 					"Rodrigo Dominguez"
@@ -74,7 +74,7 @@
 				{
 					"name": "Bite",
 					"entries": [
-						"{@atk mw} {@hit +1} to hit, reach 5 ft., one creature. {@h}1 ({@damage 1d4 - 1}) piercing damage, and the target must succeed on a {@dc 8} Wisdom saving throw against being magically {@condition charmed}."
+						"{@atk mw} {@hit +1} to hit, reach 5 ft., one creature. {@h}1 ({@damage 1d4 - 1}) piercing damage, and the target must succeed on a {@dc 8} Wisdom saving throw against being magically {@condition charmed|XPHB}."
 					]
 				}
 			],
@@ -259,7 +259,7 @@
 				]
 			},
 			"entries": [
-				"For the duration, you sense the presence of magical dfistortions such as visible vibrations in the air, temporal echoes, or energetic folds and rifts. you can also see creatures and objects that have the {@condition invisible} condition as if they were visible, and you can see into the Ethereal Plane"
+				"For the duration, you sense the presence of magical dfistortions such as visible vibrations in the air, temporal echoes, or energetic folds and rifts. you can also see creatures and objects that have the {@condition invisible|XPHB} condition as if they were visible, and you can see into the Ethereal Plane"
 			],
 			"source": "ScrotomanticTome",
 			"components": {
