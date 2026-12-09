@@ -5,7 +5,7 @@
 				"json": "ScrotomanticTome",
 				"abbreviation": "STO",
 				"full": "The Scrotomantic Tome of Otzuro",
-				"version": "1.4.1",
+				"version": "1.4.2",
 				"url": "https://raw.githubusercontent.com/rodrigodmngz0-ops/ScrotomanticTome/refs/heads/main/The%20Scrotomantic%20Tome%20of%20Otzuro.json",
 				"authors": [
 					"Rodrigo Dominguez"
@@ -14,7 +14,10 @@
 					"Rodrigo Dominguez"
 				]
 			}
-		]
+		],
+		"edition": "one",
+		"dateAdded": 1767899431,
+		"dateLastModified": 1796776481
 	},
 	"monster": [
 		{
