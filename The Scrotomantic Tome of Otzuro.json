@@ -5,7 +5,7 @@
 				"json": "ScrotomanticTome",
 				"abbreviation": "STO",
 				"full": "The Scrotomantic Tome of Otzuro",
-				"version": "1.7.0",
+				"version": "1.7.1",
 				"url": "https://raw.githubusercontent.com/rodrigodmngz0-ops/ScrotomanticTome/refs/heads/main/The%20Scrotomantic%20Tome%20of%20Otzuro.json",
 				"authors": [
 					"Rodrigo Dominguez"
@@ -17,7 +17,7 @@
 		],
 		"edition": "one",
 		"dateAdded": 1767899431,
-		"dateLastModified": 1796780722
+		"dateLastModified": 1796780787
 	},
 	"monster": [
 		{
@@ -150,134 +150,482 @@
 		{
 			"name": "Ront",
 			"source": "ScrotomanticTome",
-			"isNpc": true,
-			"isNamedCreature": true,
-			"hasToken": false,
-			"hasFluff": false,
-			"hasFluffImages": false,
-			"_copy": {
-				"name": "Ront",
-				"source": "OotA",
-				"_mod": {
-					"trait": {
-						"mode": "prependArr",
-						"items": [
-							{
-								"name": "Companion Call",
-								"entries": [
-									"A party member can call Ront as a {@variantrule Bonus Action|XPHB}. Ront acts at once, using the action below, then fades back into the fray. Ront can be called once, and can be called again after the party finishes a {@variantrule Short Rest|XPHB} or {@variantrule Long Rest|XPHB}."
-								]
-							}
-						]
-					},
-					"action": {
-						"mode": "appendArr",
-						"items": [
-							{
-								"name": "Ront's Haymaker (Companion Call; 1/Short or Long Rest)",
-								"entries": [
-									"Ront charges a creature the caller can see within 30 feet of Ront and does one of the following:",
-									{
-										"type": "list",
-										"style": "list-hang-notitle",
-										"items": [
-											{
-												"type": "item",
-												"name": "Haymaker.",
-												"entries": [
-													"{@atkr m} {@hit 9}, reach 5 ft. {@h}31 ({@damage 4d12 + 5}) Bludgeoning damage. If the target is Huge or smaller, it is pushed up to 15 feet straight away from Ront and has the {@condition Prone|XPHB} condition."
-												]
-											},
-											{
-												"type": "item",
-												"name": "Bear Hug.",
-												"entries": [
-													"{@actSave str} {@dc 17}, one Gargantuan or smaller creature. {@actSaveFail} The target has the {@condition Grappled|XPHB} condition (escape {@dc 17}) until the end of the caller's next turn. While grappled this way, the target has {@variantrule Disadvantage|XPHB} on attack rolls against any creature other than Ront."
-												]
-											}
-										]
-									}
-								]
-							}
-						]
-					}
+			"referenceSources": [
+				"CRCotN",
+				"DIP",
+				"EGW",
+				"ERLW",
+				"GoS",
+				"HftT",
+				"HotDQ",
+				"IDRotF",
+				"LMoP",
+				"OotA",
+				"PaBTSO",
+				"PotA",
+				"RMBRE",
+				"SKT",
+				"TftYP",
+				"TftYP-AtG",
+				"TftYP-DiT",
+				"TftYP-TFoF",
+				"ToA",
+				"US"
+			],
+			"size": [
+				"M"
+			],
+			"type": {
+				"type": "humanoid",
+				"tags": [
+					"orc"
+				]
+			},
+			"alignment": [
+				"C",
+				"E"
+			],
+			"ac": [
+				{
+					"ac": 13,
+					"from": [
+						"{@item hide armor|phb}"
+					]
 				}
-			}
+			],
+			"hp": {
+				"average": 15,
+				"formula": "2d8 + 6"
+			},
+			"speed": {
+				"walk": 30
+			},
+			"str": 16,
+			"dex": 12,
+			"con": 16,
+			"int": 7,
+			"wis": 11,
+			"cha": 10,
+			"skill": {
+				"intimidation": "+2"
+			},
+			"senses": [
+				"darkvision 60 ft."
+			],
+			"passive": 10,
+			"languages": [
+				"Common",
+				"Orc"
+			],
+			"cr": "1/2",
+			"trait": [
+				{
+					"name": "Companion Call",
+					"entries": [
+						"A party member can call Ront as a {@variantrule Bonus Action|XPHB}. Ront acts at once, using the action below, then fades back into the fray. Ront can be called once, and can be called again after the party finishes a {@variantrule Short Rest|XPHB} or {@variantrule Long Rest|XPHB}."
+					]
+				},
+				{
+					"name": "Aggressive",
+					"entries": [
+						"As a bonus action, Ront can move up to its speed toward a hostile creature that it can see."
+					]
+				}
+			],
+			"action": [
+				{
+					"name": "Greataxe",
+					"entries": [
+						"{@atk mw} {@hit 5} to hit, reach 5 ft., one target. {@h}9 ({@damage 1d12 + 3}) slashing damage."
+					]
+				},
+				{
+					"name": "Javelin",
+					"entries": [
+						"{@atk mw,rw} {@hit 5} to hit, reach 5 ft. or range 30/120 ft., one target. {@h}6 ({@damage 1d6 + 3}) piercing damage."
+					]
+				},
+				{
+					"name": "Ront's Haymaker (Companion Call; 1/Short or Long Rest)",
+					"entries": [
+						"Ront charges a creature the caller can see within 30 feet of Ront and does one of the following:",
+						{
+							"type": "list",
+							"style": "list-hang-notitle",
+							"items": [
+								{
+									"type": "item",
+									"name": "Haymaker.",
+									"entries": [
+										"{@atkr m} {@hit 9}, reach 5 ft. {@h}31 ({@damage 4d12 + 5}) Bludgeoning damage. If the target is Huge or smaller, it is pushed up to 15 feet straight away from Ront and has the {@condition Prone|XPHB} condition."
+									]
+								},
+								{
+									"type": "item",
+									"name": "Bear Hug.",
+									"entries": [
+										"{@actSave str} {@dc 17}, one Gargantuan or smaller creature. {@actSaveFail} The target has the {@condition Grappled|XPHB} condition (escape {@dc 17}) until the end of the caller's next turn. While grappled this way, the target has {@variantrule Disadvantage|XPHB} on attack rolls against any creature other than Ront."
+									]
+								}
+							]
+						}
+					]
+				}
+			],
+			"attachedItems": [
+				"greataxe|phb",
+				"javelin|phb"
+			],
+			"traitTags": [
+				"Aggressive"
+			],
+			"senseTags": [
+				"D"
+			],
+			"languageTags": [
+				"C",
+				"O"
+			],
+			"damageTags": [
+				"P",
+				"S"
+			],
+			"miscTags": [
+				"MLW",
+				"MW",
+				"RW",
+				"THW"
+			],
+			"isNpc": true,
+			"isNamedCreature": true
 		},
 		{
 			"name": "Glabbagool",
 			"source": "ScrotomanticTome",
-			"isNpc": true,
-			"isNamedCreature": true,
-			"hasToken": false,
-			"hasFluff": false,
-			"hasFluffImages": false,
-			"_copy": {
-				"name": "Glabbagool",
-				"source": "OotA",
-				"_mod": {
-					"trait": {
-						"mode": "prependArr",
-						"items": [
-							{
-								"name": "Companion Call",
-								"entries": [
-									"A party member can call Glabbagool as a {@variantrule Bonus Action|XPHB}. Glabbagool acts at once, using the action below, then fades back into the fray. Glabbagool can be called once, and can be called again after the party finishes a {@variantrule Short Rest|XPHB} or {@variantrule Long Rest|XPHB}."
-								]
-							}
-						]
-					},
-					"action": {
-						"mode": "appendArr",
-						"items": [
-							{
-								"name": "Glabbagool's Hug (Companion Call; 1/Short or Long Rest)",
-								"entries": [
-									"Glabbagool rolls up to a creature the caller can see within 30 feet of it and gives its new friend a hug. {@actSave dex} {@dc 16}. {@actSaveFail} 21 ({@damage 6d6}) Sisileo damage, and the target has the {@condition Grappled|XPHB} condition (escape {@dc 16}). Until the grapple ends, the target has the {@condition Restrained|XPHB} condition and takes 10 ({@damage 3d6}) Sisileo damage at the start of each of its turns. The hug lasts up to 1 minute. {@actSaveSuccess} Half damage only.",
-									"No creature has Resistance or Immunity to Sisileo damage. Nobody knows what it is."
-								]
-							}
-						]
-					}
+			"referenceSources": [
+				"BMT",
+				"ERLW",
+				"GoS",
+				"IDRotF",
+				"LLK",
+				"LRDT",
+				"NRH-ASS",
+				"OotA",
+				"QftIS",
+				"TftYP",
+				"TftYP-DiT",
+				"WBtW",
+				"WDMM"
+			],
+			"size": [
+				"L"
+			],
+			"type": "ooze",
+			"alignment": [
+				"U"
+			],
+			"ac": [
+				6
+			],
+			"hp": {
+				"average": 84,
+				"formula": "8d10 + 40"
+			},
+			"speed": {
+				"walk": 15
+			},
+			"str": 14,
+			"dex": 3,
+			"con": 20,
+			"int": 10,
+			"wis": 6,
+			"cha": 1,
+			"senses": [
+				"blindsight 60 ft. (blind beyond this radius)"
+			],
+			"passive": 8,
+			"conditionImmune": [
+				"blinded",
+				"charmed",
+				"deafened",
+				"exhaustion",
+				"frightened",
+				"prone"
+			],
+			"cr": "2",
+			"trait": [
+				{
+					"name": "Companion Call",
+					"entries": [
+						"A party member can call Glabbagool as a {@variantrule Bonus Action|XPHB}. Glabbagool acts at once, using the action below, then fades back into the fray. Glabbagool can be called once, and can be called again after the party finishes a {@variantrule Short Rest|XPHB} or {@variantrule Long Rest|XPHB}."
+					]
+				},
+				{
+					"name": "Ooze Cube",
+					"entries": [
+						"Glabbagool takes up its entire space. Other creatures can enter the space, but a creature that does so is subjected to Glabbagool's Engulf and has disadvantage on the saving throw.",
+						"Creatures inside Glabbagool can be seen but have {@quickref Cover||3||total cover}.",
+						"A creature within 5 feet of Glabbagool can take an action to pull a creature or object out of Glabbagool. Doing so requires a successful {@dc 12} Strength check, and the creature making the attempt takes 10 ({@damage 3d6}) acid damage.",
+						"Glabbagool can hold only one Large creature or up to four Medium or smaller creatures inside it at a time."
+					]
+				},
+				{
+					"name": "Transparent",
+					"entries": [
+						"Even when Glabbagool is in plain sight, it takes a successful {@dc 15} Wisdom ({@skill Perception}) check to spot a cube that has neither moved nor attacked. A creature that tries to enter Glabbagool's space while unaware of Glabbagool is {@status surprised} by Glabbagool."
+					]
 				}
-			}
+			],
+			"action": [
+				{
+					"name": "Pseudopod",
+					"entries": [
+						"{@atk mw} {@hit 4} to hit, reach 5 ft., one creature. {@h}10 ({@damage 3d6}) acid damage."
+					]
+				},
+				{
+					"name": "Engulf",
+					"entries": [
+						"Glabbagool moves up to its speed. While doing so, it can enter Large or smaller creatures' spaces. Whenever Glabbagool enters a creature's space, the creature must make a {@dc 12} Dexterity saving throw.",
+						"On a successful save, the creature can choose to be pushed 5 feet back or to the side of Glabbagool. A creature that chooses not to be pushed suffers the consequences of a failed saving throw.",
+						"On a failed save, Glabbagool enters the creature's space, and the creature takes 10 ({@damage 3d6}) acid damage and is engulfed. The engulfed creature can't breathe, is {@condition restrained}, and takes 21 ({@damage 6d6}) acid damage at the start of each of Glabbagool's turns. When Glabbagool moves, the engulfed creature moves with it.",
+						"An engulfed creature can try to escape by taking an action to make a {@dc 12} Strength check. On a success, the creature escapes and enters a space of its choice within 5 feet of Glabbagool."
+					]
+				},
+				{
+					"name": "Glabbagool's Hug (Companion Call; 1/Short or Long Rest)",
+					"entries": [
+						"Glabbagool rolls up to a creature the caller can see within 30 feet of it and gives its new friend a hug. {@actSave dex} {@dc 16}. {@actSaveFail} 21 ({@damage 6d6}) Sisileo damage, and the target has the {@condition Grappled|XPHB} condition (escape {@dc 16}). Until the grapple ends, the target has the {@condition Restrained|XPHB} condition and takes 10 ({@damage 3d6}) Sisileo damage at the start of each of its turns. The hug lasts up to 1 minute. {@actSaveSuccess} Half damage only.",
+						"No creature has Resistance or Immunity to Sisileo damage. Nobody knows what it is."
+					]
+				}
+			],
+			"senseTags": [
+				"B"
+			],
+			"damageTags": [
+				"A"
+			],
+			"miscTags": [
+				"MW"
+			],
+			"conditionInflict": [
+				"restrained"
+			],
+			"savingThrowForced": [
+				"dexterity"
+			],
+			"languages": [
+				"telepathy 60 ft."
+			],
+			"isNpc": true,
+			"isNamedCreature": true
 		},
 		{
 			"name": "Sarith Kzekarit",
 			"source": "ScrotomanticTome",
-			"isNpc": true,
-			"isNamedCreature": true,
-			"hasToken": false,
-			"hasFluff": false,
-			"hasFluffImages": false,
-			"_copy": {
-				"name": "Sarith Kzekarit",
-				"source": "OotA",
-				"_mod": {
-					"trait": {
-						"mode": "prependArr",
-						"items": [
-							{
-								"name": "Companion Call",
-								"entries": [
-									"A party member can call Sarith as a {@variantrule Bonus Action|XPHB}. Sarith acts at once, using the action below, then fades back into the fray. Sarith can be called once, and can be called again after the party finishes a {@variantrule Short Rest|XPHB} or {@variantrule Long Rest|XPHB}."
-								]
-							}
+			"referenceSources": [
+				"BGDIA",
+				"BMT",
+				"CM",
+				"CRCotN",
+				"DC",
+				"DD",
+				"DIP",
+				"EGW",
+				"OotA",
+				"PaBTSO",
+				"TftYP",
+				"TftYP-AtG",
+				"US",
+				"WDH",
+				"WDMM"
+			],
+			"size": [
+				"M"
+			],
+			"type": {
+				"type": "humanoid",
+				"tags": [
+					{
+						"tag": "elf",
+						"prefix": "Drow",
+						"prefixHidden": true
+					}
+				]
+			},
+			"alignment": [
+				"N",
+				"E"
+			],
+			"ac": [
+				{
+					"ac": 15,
+					"from": [
+						"{@item chain shirt|phb}"
+					]
+				}
+			],
+			"hp": {
+				"average": 13,
+				"formula": "3d8"
+			},
+			"speed": {
+				"walk": 30
+			},
+			"str": 10,
+			"dex": 14,
+			"con": 10,
+			"int": 11,
+			"wis": 11,
+			"cha": 12,
+			"skill": {
+				"perception": "+2",
+				"stealth": "+4"
+			},
+			"senses": [
+				"darkvision 120 ft."
+			],
+			"passive": 12,
+			"languages": [
+				"Elvish",
+				"Undercommon"
+			],
+			"cr": "1/4",
+			"spellcasting": [
+				{
+					"name": "Innate Spellcasting",
+					"type": "spellcasting",
+					"headerEntries": [
+						"Sarith's spellcasting ability is Charisma (spell save {@dc 11}). It can innately cast the following spells, requiring no material components:"
+					],
+					"will": [
+						"{@spell dancing lights}"
+					],
+					"daily": {
+						"1e": [
+							"{@spell darkness}",
+							"{@spell faerie fire}"
 						]
 					},
-					"action": {
-						"mode": "appendArr",
-						"items": [
-							{
-								"name": "Strike from the Shadows (Companion Call; 1/Short or Long Rest)",
+					"ability": "cha"
+				}
+			],
+			"trait": [
+				{
+					"name": "Companion Call",
+					"entries": [
+						"A party member can call Sarith as a {@variantrule Bonus Action|XPHB}. Sarith acts at once, using the action below, then fades back into the fray. Sarith can be called once, and can be called again after the party finishes a {@variantrule Short Rest|XPHB} or {@variantrule Long Rest|XPHB}."
+					]
+				},
+				{
+					"name": "Fey Ancestry",
+					"entries": [
+						"Sarith has advantage on saving throws against being {@condition charmed}, and magic can't put Sarith to sleep."
+					]
+				},
+				{
+					"name": "Sunlight Sensitivity",
+					"entries": [
+						"While in sunlight, Sarith has disadvantage on attack rolls, as well as on Wisdom ({@skill Perception}) checks that rely on sight."
+					]
+				}
+			],
+			"action": [
+				{
+					"name": "Shortsword",
+					"entries": [
+						"{@atk mw} {@hit 4} to hit, reach 5 ft., one target. {@h}5 ({@damage 1d6 + 2}) piercing damage."
+					]
+				},
+				{
+					"name": "Hand Crossbow",
+					"entries": [
+						"{@atk rw} {@hit 4} to hit, range 30/120 ft., one target. {@h}5 ({@damage 1d6 + 2}) piercing damage, and the target must succeed on a {@dc 13} Constitution saving throw or be {@condition poisoned} for 1 hour. If the saving throw fails by 5 or more, the target is also {@condition unconscious} while {@condition poisoned} in this way. The target wakes up if it takes damage or if another creature takes an action to shake it awake."
+					]
+				},
+				{
+					"name": "Strike from the Shadows (Companion Call; 1/Short or Long Rest)",
+					"entries": [
+						"Sarith, unseen until this moment, appears behind a creature the caller can see within 30 feet of him and strikes. {@atkr m} {@hit 10} with {@variantrule Advantage|XPHB}, reach 5 ft. {@h}25 ({@damage 6d6 + 4}) Piercing damage plus 14 ({@damage 4d6}) Poison damage. If this damage leaves the target with 30 Hit Points or fewer and it lacks Legendary Resistance, it drops to 0 Hit Points. Sarith then vanishes into the shadows again."
+					]
+				}
+			],
+			"attachedItems": [
+				"hand crossbow|phb",
+				"shortsword|phb"
+			],
+			"traitTags": [
+				"Fey Ancestry",
+				"Sunlight Sensitivity"
+			],
+			"senseTags": [
+				"SD"
+			],
+			"languageTags": [
+				"E",
+				"U"
+			],
+			"damageTags": [
+				"P"
+			],
+			"spellcastingTags": [
+				"I"
+			],
+			"miscTags": [
+				"MLW",
+				"MW",
+				"RNG",
+				"RW"
+			],
+			"conditionInflict": [
+				"poisoned",
+				"unconscious"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"savingThrowForcedSpell": [
+				"dexterity"
+			],
+			"_versions": [
+				{
+					"name": "Drow (Magic Equipment)",
+					"source": "MM",
+					"_mod": {
+						"trait": {
+							"mode": "appendArr",
+							"items": {
+								"name": "Special Equipment",
 								"entries": [
-									"Sarith, unseen until this moment, appears behind a creature the caller can see within 30 feet of him and strikes. {@atkr m} {@hit 10} with {@variantrule Advantage|XPHB}, reach 5 ft. {@h}25 ({@damage 6d6 + 4}) Piercing damage plus 14 ({@damage 4d6}) Poison damage. If this damage leaves the target with 30 Hit Points or fewer and it lacks Legendary Resistance, it drops to 0 Hit Points. Sarith then vanishes into the shadows again."
+									"Sarith wears a {@item drow +1 chain shirt|mm|+1 chain shirt} and carries a {@item drow +1 shortsword|mm|+1 shortsword}. These items lose their enhancement bonuses permanently if they are exposed to sunlight for 1 hour or longer."
 								]
 							}
-						]
-					}
+						},
+						"action": {
+							"mode": "replaceArr",
+							"replace": "Shortsword",
+							"items": {
+								"name": "+1 Shortsword",
+								"entries": [
+									"{@atk mw} {@hit 5} to hit, reach 5 ft., one target. {@h}6 ({@damage 1d6 + 3}) piercing damage."
+								]
+							}
+						}
+					},
+					"ac": [
+						{
+							"ac": 16,
+							"from": [
+								"{@item drow +1 chain shirt|mm|+1 chain shirt}"
+							]
+						}
+					],
+					"variant": null
 				}
-			}
+			],
+			"isNpc": true,
+			"isNamedCreature": true
 		}
 	],
 	"spell": [
