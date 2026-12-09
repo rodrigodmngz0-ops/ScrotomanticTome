@@ -5,7 +5,7 @@
 				"json": "ScrotomanticTome",
 				"abbreviation": "STO",
 				"full": "The Scrotomantic Tome of Otzuro",
-				"version": "1.5.0",
+				"version": "1.6.0",
 				"url": "https://raw.githubusercontent.com/rodrigodmngz0-ops/ScrotomanticTome/refs/heads/main/The%20Scrotomantic%20Tome%20of%20Otzuro.json",
 				"authors": [
 					"Rodrigo Dominguez"
@@ -17,7 +17,7 @@
 		],
 		"edition": "one",
 		"dateAdded": 1767899431,
-		"dateLastModified": 1796776816
+		"dateLastModified": 1796778410
 	},
 	"monster": [
 		{
@@ -277,12 +277,12 @@
 		{
 			"name": "Self",
 			"source": "ScrotomanticTome",
-			"level": 0,
+			"level": 9,
 			"school": "D",
 			"time": [
 				{
 					"number": 1,
-					"unit": "action"
+					"unit": "minute"
 				}
 			],
 			"range": {
@@ -292,7 +292,13 @@
 				}
 			},
 			"components": {
-				"v": true
+				"v": true,
+				"s": true,
+				"m": {
+					"text": "a silvered mirror worth 25,000+ GP, which the spell consumes",
+					"cost": 2500000,
+					"consume": true
+				}
 			},
 			"duration": [
 				{
@@ -300,7 +306,44 @@
 				}
 			],
 			"entries": [
-				"You win D&D."
+				"You gaze into the mirror and acknowledge the only rival you have ever truly had. For an instant, probability bends around you: until the end of your next turn, you automatically succeed on every {@variantrule D20 Test|XPHB|D20 Test} you make, and each creature of your choice within 30 feet of you that can see you has the {@condition Incapacitated|XPHB} condition, transfixed by the sudden certainty in your eyes.",
+				"When that turn ends, the mirror shatters and you win Dungeons & Dragons.",
+				{
+					"type": "entries",
+					"name": "Victory Conditions",
+					"entries": [
+						"Dungeons & Dragons is a cooperative storytelling game with no win condition, no final score and no opposing side. This spell does not care. You win. The other players have not lost; they simply did not cast {@i Self}.",
+						"The game then continues as normal, because nobody else at the table agrees that anything happened."
+					]
+				}
+			],
+			"entriesHigherLevel": [
+				{
+					"type": "entries",
+					"name": "Using a Higher-Level Spell Slot",
+					"entries": [
+						"There are no higher-level spell slots. You have already won."
+					]
+				}
+			],
+			"classes": {
+				"fromClassList": [
+					{
+						"name": "Bard",
+						"source": "XPHB"
+					},
+					{
+						"name": "Sorcerer",
+						"source": "XPHB"
+					},
+					{
+						"name": "Wizard",
+						"source": "XPHB"
+					}
+				]
+			},
+			"miscTags": [
+				"SGT"
 			]
 		}
 	],
