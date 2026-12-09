@@ -20,6 +20,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import unicodedata
 import urllib.parse
 
@@ -90,6 +91,7 @@ def site_index(site):
     return idx
 
 
+EDITION_SECTIONS = ("race", "background")  # 2024 official data marks these "edition": "one"
 SECTION_TAG = {"spell": "spell", "item": "item", "monster": "creature"}
 DEFAULT_SOURCE = {"spell": "phb", "item": "dmg", "creature": "mm", "condition": "phb", "action": "phb",
                   "variantrule": "dmg", "status": "phb", "sense": "phb", "skill": "phb"}
@@ -112,6 +114,15 @@ def cmd_check(data):
     except (KeyError, IndexError):
         errors.append("_meta.sources[0].json missing")
         src = None
+    meta = data.get("_meta", {})
+    for k in ("abbreviation", "full", "version"):
+        if k not in (meta.get("sources") or [{}])[0]:
+            errors.append(f"_meta.sources[0].{k} missing")
+    for k in ("dateAdded", "dateLastModified"):
+        if not isinstance(meta.get(k), int):
+            warnings.append(f"_meta.{k} missing or not an integer (epoch seconds): publish sets it; without it 5etools' Update button never pulls a new version")
+    if meta.get("edition") not in ("one", "classic"):
+        errors.append('_meta.edition must be "one" (2024 rules) or "classic"')
     own = {}
     for sec, entries in data.items():
         if sec == "_meta":
@@ -127,6 +138,8 @@ def cmd_check(data):
                     errors.append(f"{sec} '{name}': missing '{k}'")
             if src and e.get("source") != src:
                 errors.append(f"{sec} '{name}': source is '{e.get('source')}', expected '{src}'")
+            if sec in EDITION_SECTIONS and e.get("edition") not in ("one", "classic"):
+                warnings.append(f"{sec} '{name}': no \"edition\"; 2024 official {sec}s use \"edition\": \"one\"")
             if norm(name) in seen:
                 errors.append(f"{sec} '{name}': duplicate name")
             seen.add(norm(name))
@@ -179,10 +192,30 @@ def git(*args, check=True):
     return r
 
 
-def changed_entries(path, data):
+def head_data(path):
     rel = os.path.relpath(path, REPO).replace(os.sep, "/")
     r = git("show", f"HEAD:{rel}", check=False)
-    old = json.loads(r.stdout) if r.returncode == 0 else {}
+    return json.loads(r.stdout) if r.returncode == 0 else {}
+
+
+def stamp_dates(data, old):
+    """Set _meta.dateLastModified (epoch seconds) when the content changed: 5etools' homebrew
+    manager only pulls a URL-loaded brew whose dateLastModified is newer than its stored copy."""
+    meta = data["_meta"]
+
+    def body(d):
+        return json.dumps({k: ({kk: vv for kk, vv in v.items() if kk != "dateLastModified"} if k == "_meta" else v)
+                           for k, v in d.items()}, sort_keys=True, ensure_ascii=False)
+
+    if not isinstance(meta.get("dateAdded"), int):
+        first = git("log", "--reverse", "--format=%ct", check=False).stdout.split()
+        meta["dateAdded"] = int(first[0]) if first else int(time.time())
+    if body(data) != body(old) or not isinstance(meta.get("dateLastModified"), int):
+        meta["dateLastModified"] = int(time.time())
+        print("dateLastModified:", meta["dateLastModified"])
+
+
+def changed_entries(data, old):
     out = []
     for sec, entries in data.items():
         if sec == "_meta" or not isinstance(entries, list):
@@ -220,10 +253,12 @@ def cmd_publish(path, args):
     push = "--no-push" not in args
 
     raw, data = load(path)
+    old = head_data(path)
+    stamp_dates(data, old)
     cmd_fmt(path, raw, data)
     if cmd_check(data):
         sys.exit("not published: fix the errors above")
-    changes = changed_entries(path, data)
+    changes = changed_entries(data, old)
 
     git("pull", "--ff-only", "-q")
     git("add", "--", os.path.relpath(path, REPO))
