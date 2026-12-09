@@ -133,7 +133,8 @@ def cmd_check(data):
         seen = set()
         for e in entries:
             name = e.get("name", "<no name>")
-            for k in REQUIRED.get(sec, ["name", "source"]):
+            # A "_copy" entry inherits the rest from its base entry (5etools resolves it on load).
+            for k in (["name", "source"] if "_copy" in e else REQUIRED.get(sec, ["name", "source"])):
                 if k not in e:
                     errors.append(f"{sec} '{name}': missing '{k}'")
             if src and e.get("source") != src:
