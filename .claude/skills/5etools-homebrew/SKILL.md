@@ -1,6 +1,6 @@
 ---
 name: 5etools-homebrew
-description: Add or edit entries (items, spells, monsters) in Rodrigo's 5etools homebrew "The Scrotomantic Tome of Otzuro" and publish them to his self-hosted 5etools. Use when Rodrigo asks to add, change, fix or remove a homebrew item, spell or creature, or asks what the homebrew contains.
+description: Add or edit content (items, spells, monsters, feats, species, backgrounds, house rules) in Rodrigo's 5etools homebrew "The Scrotomantic Tome of Otzuro", back it up on GitHub and rebuild his self-hosted 5etools so the change shows right away. Use when Rodrigo asks to add, change, fix or remove homebrew content, to publish or rebuild the homebrew, or asks what the homebrew contains. All custom D&D content goes here, never into the 5etools fork.
 ---
 
 # 5etools homebrew (The Scrotomantic Tome of Otzuro)
@@ -12,7 +12,7 @@ One JSON file in 5etools homebrew format, in the public GitHub repo `rodrigodmng
 | Home server (WhatsApp relay, SSH) | `/srv/apps/5etools/ScrotomanticTome` (site: `/srv/apps/5etools/site`) |
 | Windows | `D:\OneDrive\Documents\AI\DnD\ScrotomanticTome` (site data: `D:\OneDrive\Documents\AI\DnD\5etools-src`) |
 
-`scripts/brew.py` (this folder) lists, checks and formats the file. Server setup and updates: `/srv/homeserver/docs/5ETOOLS.md`.
+`scripts/brew.py` (this folder) lists, checks, formats and publishes the file. Server setup and updates: `/srv/homeserver/docs/5ETOOLS.md`.
 
 ## Rules
 
@@ -25,11 +25,12 @@ One JSON file in 5etools homebrew format, in the public GitHub repo `rodrigodmng
 
 ## Workflow
 
-1. **Sync:** `git -C <checkout> pull --ff-only`.
-2. **Edit** the JSON with a short Python script (load, change, dump), never by hand-splicing text. Put new entries in their section (`item`, `spell`, `monster`; create the section if missing). Every entry needs `"source": "ScrotomanticTome"`.
+GitHub is the backup; the site changes only when `publish` rebuilds it. `publish` never updates 5etools itself (a new 5etools release is installed only when Rodrigo asks: `/srv/homeserver/bin/update-5etools.sh` with no option).
+
+1. **Sync:** `git -C <checkout> pull --ff-only`. Work on the server when Rodrigo writes from the phone, on Windows otherwise; never edit both checkouts at once.
+2. **Edit** the JSON with a short Python script (load, change, dump), never by hand-splicing text. Put new entries in their section (`item`, `spell`, `monster`, `feat`, `race`, `background`, `optionalfeature`...; create the section if missing). Every entry needs `"source": "ScrotomanticTome"`.
 3. **Version:** bump `_meta.sources[0].version`: patch (1.3.1 → 1.3.2) for fixes, minor (1.3 → 1.4) for new entries.
-4. **Format and check:** `python3 scripts/brew.py fmt` then `python3 scripts/brew.py check`. Errors must be fixed. Read every warning: an unknown or source-less tag is usually a real mistake.
-5. **Publish:** commit as `Rodrigo Dominguez <253790769+rodrigodmngz0-ops@users.noreply.github.com>` with a one-line message naming the entries, then `git push`. If the push is refused (no write key on this machine), keep the commit and tell Rodrigo it is live on the server but not yet on GitHub.
-6. **Load on the server:** `/srv/homeserver/bin/update-5etools.sh` (from Windows: `ssh homeserver /srv/homeserver/bin/update-5etools.sh`). After a refused push use `--no-pull`: the site already reads the working-copy file.
-7. **Verify the render**, not just the JSON. Open each changed entry: `http://127.0.0.1:5050/items.html#<name>_scrotomantictome` (`spells.html`, `bestiary.html`; name lowercase and URL-encoded) with the server's `browser` tools (new tab, close it after) or, on Windows, the built-in browser at `http://homeserver:5050`. Wait a few seconds for the list to load, then read the stat block. Also open one untouched entry to confirm the rest of the homebrew still loads. A browser cache can hide a change: reload.
-8. **Report** briefly (WhatsApp-short): what changed, version, pushed or not, and the link to the entry.
+4. **Check:** `python3 scripts/brew.py check` (Windows: `python`). Errors must be fixed. Read every warning: an unknown or source-less tag is usually a real mistake.
+5. **Publish and rebuild:** `python3 scripts/brew.py publish -m "Add item: <name> (v1.4)"`. It formats, checks, commits as Rodrigo, pushes to GitHub, rebuilds the homebrew on the server (`update-5etools.sh --brew`, over SSH from Windows) and confirms the site serves exactly that commit. It prints a link per changed entry. Both machines can push. If the push fails: on the server the change still goes live from the working copy and the output says it is not backed up (tell Rodrigo); on Windows nothing goes live until the push works.
+6. **Verify the render**, not just the JSON. Open each printed link (on the server use `http://127.0.0.1:5050/...` in the `browser` tools, new tab, close it after; on Windows the built-in browser). Wait a few seconds for the list to load, then read the stat block. Also open one untouched entry to confirm the rest of the homebrew still loads. The server sends the homebrew with `Cache-Control: no-cache`, so a normal reload shows the change.
+7. **Report** briefly (WhatsApp-short): what changed, version, backed up or not, and the link to the entry.
