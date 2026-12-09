@@ -5,7 +5,7 @@
 				"json": "ScrotomanticTome",
 				"abbreviation": "STO",
 				"full": "The Scrotomantic Tome of Otzuro",
-				"version": "1.4.2",
+				"version": "1.5.0",
 				"url": "https://raw.githubusercontent.com/rodrigodmngz0-ops/ScrotomanticTome/refs/heads/main/The%20Scrotomantic%20Tome%20of%20Otzuro.json",
 				"authors": [
 					"Rodrigo Dominguez"
@@ -17,7 +17,7 @@
 		],
 		"edition": "one",
 		"dateAdded": 1767899431,
-		"dateLastModified": 1796776481
+		"dateLastModified": 1796776816
 	},
 	"monster": [
 		{
@@ -272,6 +272,35 @@
 			},
 			"subschools": [
 				"Scrotomancy"
+			]
+		},
+		{
+			"name": "Self",
+			"source": "ScrotomanticTome",
+			"level": 0,
+			"school": "D",
+			"time": [
+				{
+					"number": 1,
+					"unit": "action"
+				}
+			],
+			"range": {
+				"type": "point",
+				"distance": {
+					"type": "self"
+				}
+			},
+			"components": {
+				"v": true
+			},
+			"duration": [
+				{
+					"type": "instant"
+				}
+			],
+			"entries": [
+				"You win D&D."
 			]
 		}
 	],
