@@ -5,7 +5,7 @@
 				"json": "ScrotomanticTome",
 				"abbreviation": "STO",
 				"full": "The Scrotomantic Tome of Otzuro",
-				"version": "1.6.0",
+				"version": "1.7.0",
 				"url": "https://raw.githubusercontent.com/rodrigodmngz0-ops/ScrotomanticTome/refs/heads/main/The%20Scrotomantic%20Tome%20of%20Otzuro.json",
 				"authors": [
 					"Rodrigo Dominguez"
@@ -17,7 +17,7 @@
 		],
 		"edition": "one",
 		"dateAdded": 1767899431,
-		"dateLastModified": 1796778410
+		"dateLastModified": 1796780722
 	},
 	"monster": [
 		{
@@ -146,6 +146,138 @@
 			"savingThrowForced": [
 				"wisdom"
 			]
+		},
+		{
+			"name": "Ront",
+			"source": "ScrotomanticTome",
+			"isNpc": true,
+			"isNamedCreature": true,
+			"hasToken": false,
+			"hasFluff": false,
+			"hasFluffImages": false,
+			"_copy": {
+				"name": "Ront",
+				"source": "OotA",
+				"_mod": {
+					"trait": {
+						"mode": "prependArr",
+						"items": [
+							{
+								"name": "Companion Call",
+								"entries": [
+									"A party member can call Ront as a {@variantrule Bonus Action|XPHB}. Ront acts at once, using the action below, then fades back into the fray. Ront can be called once, and can be called again after the party finishes a {@variantrule Short Rest|XPHB} or {@variantrule Long Rest|XPHB}."
+								]
+							}
+						]
+					},
+					"action": {
+						"mode": "appendArr",
+						"items": [
+							{
+								"name": "Ront's Haymaker (Companion Call; 1/Short or Long Rest)",
+								"entries": [
+									"Ront charges a creature the caller can see within 30 feet of Ront and does one of the following:",
+									{
+										"type": "list",
+										"style": "list-hang-notitle",
+										"items": [
+											{
+												"type": "item",
+												"name": "Haymaker.",
+												"entries": [
+													"{@atkr m} {@hit 9}, reach 5 ft. {@h}31 ({@damage 4d12 + 5}) Bludgeoning damage. If the target is Huge or smaller, it is pushed up to 15 feet straight away from Ront and has the {@condition Prone|XPHB} condition."
+												]
+											},
+											{
+												"type": "item",
+												"name": "Bear Hug.",
+												"entries": [
+													"{@actSave str} {@dc 17}, one Gargantuan or smaller creature. {@actSaveFail} The target has the {@condition Grappled|XPHB} condition (escape {@dc 17}) until the end of the caller's next turn. While grappled this way, the target has {@variantrule Disadvantage|XPHB} on attack rolls against any creature other than Ront."
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				}
+			}
+		},
+		{
+			"name": "Glabbagool",
+			"source": "ScrotomanticTome",
+			"isNpc": true,
+			"isNamedCreature": true,
+			"hasToken": false,
+			"hasFluff": false,
+			"hasFluffImages": false,
+			"_copy": {
+				"name": "Glabbagool",
+				"source": "OotA",
+				"_mod": {
+					"trait": {
+						"mode": "prependArr",
+						"items": [
+							{
+								"name": "Companion Call",
+								"entries": [
+									"A party member can call Glabbagool as a {@variantrule Bonus Action|XPHB}. Glabbagool acts at once, using the action below, then fades back into the fray. Glabbagool can be called once, and can be called again after the party finishes a {@variantrule Short Rest|XPHB} or {@variantrule Long Rest|XPHB}."
+								]
+							}
+						]
+					},
+					"action": {
+						"mode": "appendArr",
+						"items": [
+							{
+								"name": "Glabbagool's Hug (Companion Call; 1/Short or Long Rest)",
+								"entries": [
+									"Glabbagool rolls up to a creature the caller can see within 30 feet of it and gives its new friend a hug. {@actSave dex} {@dc 16}. {@actSaveFail} 21 ({@damage 6d6}) Sisileo damage, and the target has the {@condition Grappled|XPHB} condition (escape {@dc 16}). Until the grapple ends, the target has the {@condition Restrained|XPHB} condition and takes 10 ({@damage 3d6}) Sisileo damage at the start of each of its turns. The hug lasts up to 1 minute. {@actSaveSuccess} Half damage only.",
+									"No creature has Resistance or Immunity to Sisileo damage. Nobody knows what it is."
+								]
+							}
+						]
+					}
+				}
+			}
+		},
+		{
+			"name": "Sarith Kzekarit",
+			"source": "ScrotomanticTome",
+			"isNpc": true,
+			"isNamedCreature": true,
+			"hasToken": false,
+			"hasFluff": false,
+			"hasFluffImages": false,
+			"_copy": {
+				"name": "Sarith Kzekarit",
+				"source": "OotA",
+				"_mod": {
+					"trait": {
+						"mode": "prependArr",
+						"items": [
+							{
+								"name": "Companion Call",
+								"entries": [
+									"A party member can call Sarith as a {@variantrule Bonus Action|XPHB}. Sarith acts at once, using the action below, then fades back into the fray. Sarith can be called once, and can be called again after the party finishes a {@variantrule Short Rest|XPHB} or {@variantrule Long Rest|XPHB}."
+								]
+							}
+						]
+					},
+					"action": {
+						"mode": "appendArr",
+						"items": [
+							{
+								"name": "Strike from the Shadows (Companion Call; 1/Short or Long Rest)",
+								"entries": [
+									"Sarith, unseen until this moment, appears behind a creature the caller can see within 30 feet of him and strikes. {@atkr m} {@hit 10} with {@variantrule Advantage|XPHB}, reach 5 ft. {@h}25 ({@damage 6d6 + 4}) Piercing damage plus 14 ({@damage 4d6}) Poison damage. If this damage leaves the target with 30 Hit Points or fewer and it lacks Legendary Resistance, it drops to 0 Hit Points. Sarith then vanishes into the shadows again."
+								]
+							}
+						]
+					}
+				}
+			}
 		}
 	],
 	"spell": [
