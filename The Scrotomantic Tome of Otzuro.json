@@ -5,7 +5,7 @@
 				"json": "ScrotomanticTome",
 				"abbreviation": "STO",
 				"full": "The Scrotomantic Tome of Otzuro",
-				"version": "1.7.1",
+				"version": "1.7.2",
 				"url": "https://raw.githubusercontent.com/rodrigodmngz0-ops/ScrotomanticTome/refs/heads/main/The%20Scrotomantic%20Tome%20of%20Otzuro.json",
 				"authors": [
 					"Rodrigo Dominguez"
@@ -17,7 +17,7 @@
 		],
 		"edition": "one",
 		"dateAdded": 1767899431,
-		"dateLastModified": 1796780787
+		"dateLastModified": 1796780848
 	},
 	"monster": [
 		{
@@ -150,28 +150,6 @@
 		{
 			"name": "Ront",
 			"source": "ScrotomanticTome",
-			"referenceSources": [
-				"CRCotN",
-				"DIP",
-				"EGW",
-				"ERLW",
-				"GoS",
-				"HftT",
-				"HotDQ",
-				"IDRotF",
-				"LMoP",
-				"OotA",
-				"PaBTSO",
-				"PotA",
-				"RMBRE",
-				"SKT",
-				"TftYP",
-				"TftYP-AtG",
-				"TftYP-DiT",
-				"TftYP-TFoF",
-				"ToA",
-				"US"
-			],
 			"size": [
 				"M"
 			],
@@ -302,21 +280,6 @@
 		{
 			"name": "Glabbagool",
 			"source": "ScrotomanticTome",
-			"referenceSources": [
-				"BMT",
-				"ERLW",
-				"GoS",
-				"IDRotF",
-				"LLK",
-				"LRDT",
-				"NRH-ASS",
-				"OotA",
-				"QftIS",
-				"TftYP",
-				"TftYP-DiT",
-				"WBtW",
-				"WDMM"
-			],
 			"size": [
 				"L"
 			],
@@ -424,23 +387,6 @@
 		{
 			"name": "Sarith Kzekarit",
 			"source": "ScrotomanticTome",
-			"referenceSources": [
-				"BGDIA",
-				"BMT",
-				"CM",
-				"CRCotN",
-				"DC",
-				"DD",
-				"DIP",
-				"EGW",
-				"OotA",
-				"PaBTSO",
-				"TftYP",
-				"TftYP-AtG",
-				"US",
-				"WDH",
-				"WDMM"
-			],
 			"size": [
 				"M"
 			],
