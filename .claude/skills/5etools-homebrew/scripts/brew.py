@@ -133,7 +133,12 @@ def cmd_check(data):
         seen = set()
         for e in entries:
             name = e.get("name", "<no name>")
-            # A "_copy" entry inherits the rest from its base entry (5etools resolves it on load).
+            # A "_copy" entry inherits the rest from its base entry. Only copies of our own entries
+            # resolve: copying an official entry (e.g. Ront|OotA) left it unresolved and blanked the
+            # whole homebrew in the bestiary (v1.7.0, 2026-12-08). Write official bases out in full.
+            if "_copy" in e and src and e["_copy"].get("source") != src:
+                errors.append(f"{sec} '{name}': _copy of {e['_copy'].get('name')}|{e['_copy'].get('source')} "
+                              "(official source) breaks the homebrew in 5etools; write the full entry instead")
             for k in (["name", "source"] if "_copy" in e else REQUIRED.get(sec, ["name", "source"])):
                 if k not in e:
                     errors.append(f"{sec} '{name}': missing '{k}'")
